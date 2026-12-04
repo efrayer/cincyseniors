@@ -394,6 +394,40 @@
       .featured-resource-btn { width: 100%; text-align: center; }
     }
 
+    /* ---------- Book ad ---------- */
+    .book-ad {
+      display: flex; gap: 22px; align-items: center;
+      background: #FFFBF3; border: 1.5px solid var(--sand);
+      border-left: 5px solid #8B6914;
+      border-radius: 16px; padding: 22px 24px; margin: 24px 0 0;
+      flex-wrap: wrap;
+    }
+    .book-ad-cover {
+      width: 72px; height: 92px; border-radius: 6px;
+      background: linear-gradient(145deg, #3B6E3B 0%, #2A5230 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: 3px 3px 10px rgba(0,0,0,0.18);
+      padding: 8px 6px; text-align: center; gap: 4px;
+    }
+    .book-ad-cover span { color: #fff; font-size: 9px; font-weight: 700; line-height: 1.3; font-family: "Fraunces", serif; }
+    .book-ad-cover em { color: #FFD97A; font-size: 20px; font-style: normal; }
+    .book-ad-body { flex: 1; min-width: 200px; }
+    .book-ad-body strong { display: block; font-size: 17px; font-family: "Fraunces", serif; color: var(--ink); line-height: 1.3; margin-bottom: 4px; }
+    .book-ad-body p { font-size: 15px; color: var(--ink-2); margin: 0 0 10px; line-height: 1.5; }
+    .book-ad-tag { display: inline-block; font-size: 12px; font-weight: 700; color: #5C4314; background: #F3E9C6; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+    .book-ad-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #8B6914; color: #fff;
+      font-family: inherit; font-weight: 700; font-size: 15px;
+      padding: 9px 20px; border-radius: 999px; text-decoration: none;
+      transition: background 0.15s; white-space: nowrap;
+    }
+    .book-ad-btn:hover { background: #6B500F; color: #fff; }
+    @media (max-width: 600px) {
+      .book-ad { gap: 16px; }
+      .book-ad-btn { width: 100%; justify-content: center; }
+    }
+
     /* ---------- Start Here cards ---------- */
     .cards-3 {
       display: grid;
@@ -975,6 +1009,22 @@
         <a href="/games/games.html" style="display:block;margin:24px 0 0;">
           <img src="/games/game-corner-banner.png" alt="Play a little. Learn a lot. — Three friendly games about AI. No timers. Nothing to sign up for. CincySeniors.org game corner." style="width:100%;border-radius:18px;display:block;box-shadow:0 4px 24px rgba(31,27,22,0.10);" />
         </a>
+      </section>
+
+      <!-- Book ad: AI Learning at Your Own Pace -->
+      <section aria-label="Book: AI Learning at Your Own Pace">
+        <div class="book-ad">
+          <div class="book-ad-cover" aria-hidden="true">
+            <em>📗</em>
+            <span>AI Learning at Your Own Pace</span>
+          </div>
+          <div class="book-ad-body">
+            <span class="book-ad-tag">📍 Local Cincinnati Author</span>
+            <strong>AI Learning at Your Own Pace</strong>
+            <p>A friendly, practical <strong>print book</strong> for adults 60+ — no tech background needed. Learn smartphone tips, spot scams, explore hobbies, and build real confidence with AI. By Greater Cincinnati author <strong>Lawrence McCullough</strong>.</p>
+            <a class="book-ad-btn" href="/AI-Learning-Book/" >📖 Learn More &amp; Buy on Amazon</a>
+          </div>
+        </div>
       </section>
 
       <!-- Featured resource: Prescription Medicine Help -->
