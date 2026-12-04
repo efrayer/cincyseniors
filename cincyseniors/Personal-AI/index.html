@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal AI — A Helping Hand in Your Digital Life | CincySeniors.org</title>
+  <meta name="description" content="What personal AI assistants can do for you, what to watch out for, and how to get started at your own pace. A plain-language guide from CincySeniors.org." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:          #FBF7F1;
+      --panel:       #FFFBF3;
+      --cream-2:     #F3ECDD;
+      --ink:         #231914;
+      --ink-2:       #4A3E36;
+      --border:      #D8C9AE;
+      --sand:        #E7D9C0;
+      --howie:       #7A5C1E;
+      --howie-dark:  #5C4314;
+      --howie-light: rgba(122,92,30,.09);
+      --howie-btn:   #C98A2B;
+      --howie-btn-dk:#A06E1A;
+      --red:         #A8322A;
+      --green:       #2E5C2E;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Source Sans 3", -apple-system, system-ui, sans-serif;
+      font-size: 19px;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    a { color: var(--howie); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    a:hover { color: var(--howie-dark); }
+
+    h1, h2, h3, h4 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 0 0 10px 0; z-index: 999; font-size: 16px; }
+    .skip-link:focus { left: 0; }
+
+    /* ── Top bar ── */
+    .topbar { background: var(--cream-2); border-bottom: 1px solid var(--border); font-size: 16px; }
+    .topbar-inner { max-width: 1040px; margin: 0 auto; padding: 8px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .text-size { display: inline-flex; gap: 6px; align-items: center; color: var(--ink-2); }
+    .text-size button { background: transparent; border: 1.5px solid var(--border); border-radius: 999px; padding: 3px 10px; font-family: inherit; cursor: pointer; color: var(--ink); font-size: 15px; }
+    .text-size button:hover { border-color: var(--howie-btn); }
+    .text-size button.active { background: var(--howie-btn); color: #fff; border-color: var(--howie-btn-dk); }
+
+    /* ── Nav ── */
+    .page-wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .site-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0 12px; gap: 20px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand-mark { width: 46px; height: 46px; border-radius: 50%; background: var(--howie-btn); color: #fff; display: grid; place-items: center; font-family: "Fraunces", serif; font-weight: 700; font-size: 22px; flex-shrink: 0; }
+    .brand-name { font-family: "Fraunces", serif; font-weight: 700; font-size: 22px; line-height: 1.1; }
+    .brand-tag { display: block; font-size: 13px; color: var(--ink-2); }
+
+    .nav-toggle { display: none; background: transparent; border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 20px; cursor: pointer; color: var(--ink); font-family: inherit; }
+    .nav-toggle:focus { outline: 3px solid var(--howie-btn); outline-offset: 2px; }
+
+    .primary-nav ul { list-style: none; display: flex; gap: 4px; flex-wrap: wrap; }
+    .primary-nav a { display: block; padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 16px; }
+    .primary-nav a:hover { background: var(--cream-2); }
+    .primary-nav a:focus { outline: 3px solid var(--howie-btn); outline-offset: 2px; }
+    .primary-nav .dropdown { position: relative; }
+    .primary-nav .dropdown > a::after { content: " ▾"; font-size: 0.75em; }
+    .primary-nav .dropdown-menu { display: none; position: absolute; top: calc(100% + 4px); right: 0; background: var(--panel); border: 1.5px solid var(--border); border-radius: 14px; padding: 8px; min-width: 220px; box-shadow: 0 8px 24px rgba(31,27,22,0.12); z-index: 200; flex-direction: column; gap: 2px; }
+    .primary-nav .dropdown:hover .dropdown-menu,
+    .primary-nav .dropdown:focus-within .dropdown-menu,
+    .primary-nav .dropdown.js-open .dropdown-menu { display: flex; }
+    .primary-nav .dropdown-menu a { border-radius: 8px; font-size: 15px; padding: 9px 13px; }
+
+    /* ── Breadcrumb ── */
+    .breadcrumb { font-size: 15px; color: var(--ink-2); padding: 14px 0 0; }
+    .breadcrumb a { color: var(--howie); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { margin: 0 6px; color: var(--border); }
+
+    /* ── Page hero ── */
+    .page-hero { padding: 40px 0 36px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; color: var(--howie); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; }
+    .page-hero h1 { font-size: 46px; line-height: 1.08; margin-bottom: 14px; }
+    .page-hero .subtitle { font-size: 20px; color: var(--ink-2); max-width: 60ch; line-height: 1.6; font-style: italic; }
+
+    /* ── Content layout ── */
+    .content-cols { display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: start; margin-bottom: 64px; }
+
+    /* ── Sections ── */
+    .guide-section { margin-bottom: 44px; }
+    .guide-section h2 { font-size: 28px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--sand); }
+    .guide-section p { margin-bottom: 14px; color: var(--ink-2); font-size: 18px; }
+
+    /* ── Comparison bullets ── */
+    .compare-list { list-style: none; padding: 0; margin: 16px 0 20px; }
+    .compare-list li { display: flex; gap: 12px; padding: 10px 14px; margin-bottom: 8px; border-radius: 10px; font-size: 17px; }
+    .compare-list li.assist { background: #F0F7F0; border-left: 4px solid #2E5C2E; }
+    .compare-list li.agent  { background: #FFF6E0; border-left: 4px solid var(--howie-btn); }
+    .compare-list .compare-label { font-weight: 700; flex-shrink: 0; min-width: 110px; }
+
+    /* ── Tables ── */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 16px; margin-bottom: 20px; }
+    .data-table th { background: var(--cream-2); padding: 10px 14px; text-align: left; font-weight: 700; font-size: 14px; border-bottom: 2px solid var(--border); color: var(--ink); }
+    .data-table td { padding: 10px 14px; border-bottom: 1px solid var(--sand); vertical-align: top; color: var(--ink-2); }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: var(--howie-light); }
+    .data-table td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+    /* ── Benefit / risk two-col table ── */
+    .split-table { width: 100%; border-collapse: collapse; font-size: 16px; margin-bottom: 20px; }
+    .split-table th { padding: 10px 14px; text-align: left; font-weight: 700; font-size: 14px; border-bottom: 2px solid var(--border); }
+    .split-table th:first-child { background: #F0F7F0; color: var(--green); }
+    .split-table th:last-child  { background: #FEF2F2; color: var(--red); }
+    .split-table td { padding: 9px 14px; border-bottom: 1px solid var(--sand); font-size: 16px; vertical-align: top; }
+    .split-table td:first-child { color: var(--green); }
+    .split-table td:last-child  { color: var(--red); }
+    .split-table tr:last-child td { border-bottom: none; }
+
+    /* ── Highlight / callout blocks ── */
+    .callout {
+      background: #FFF6E0; border-left: 5px solid var(--howie-btn);
+      border-radius: 0 14px 14px 0; padding: 22px 26px; margin-bottom: 24px;
+    }
+    .callout p { font-size: 18px; color: var(--ink); margin: 0; line-height: 1.65; }
+
+    .alert-block {
+      background: #FEF2F2; border: 1.5px solid #FCA5A5; border-radius: 14px;
+      padding: 20px 24px; margin-bottom: 24px;
+    }
+    .alert-block p { font-size: 17px; color: var(--ink); margin: 0; }
+
+    /* ── ASK / ACT / VERIFY ── */
+    .aav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+    .aav-card { border-radius: 14px; padding: 20px; text-align: center; }
+    .aav-card.ask  { background: #EEF4FF; border: 1.5px solid #93C5FD; }
+    .aav-card.act  { background: #FFF6E0; border: 1.5px solid var(--howie-btn); }
+    .aav-card.vrfy { background: #F0F7F0; border: 1.5px solid #86EFAC; }
+    .aav-card .aav-word { font-family: "Fraunces", serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .aav-card.ask  .aav-word { color: #1D4ED8; }
+    .aav-card.act  .aav-word { color: var(--howie-dark); }
+    .aav-card.vrfy .aav-word { color: var(--green); }
+    .aav-card p { font-size: 15px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+
+    /* ── Questions list ── */
+    .questions-list { list-style: none; padding: 0; counter-reset: q; }
+    .questions-list li {
+      counter-increment: q;
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 12px 0; border-bottom: 1px solid var(--sand); font-size: 18px;
+    }
+    .questions-list li:last-child { border-bottom: none; }
+    .questions-list li::before {
+      content: counter(q);
+      display: flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--howie-btn); color: #fff;
+      font-weight: 700; font-size: 15px; flex-shrink: 0; margin-top: 2px;
+    }
+
+    /* ── Learn more links ── */
+    .learn-list { list-style: none; padding: 0; }
+    .learn-list li { padding: 10px 0; border-bottom: 1px solid var(--sand); font-size: 17px; }
+    .learn-list li:last-child { border-bottom: none; }
+    .learn-list .learn-desc { display: block; font-size: 15px; color: var(--ink-2); margin-top: 2px; }
+
+    /* ── Page footer line ── */
+    .page-closing { font-size: 15px; color: var(--ink-2); font-style: italic; border-top: 1px solid var(--sand); padding-top: 16px; margin-top: 8px; }
+
+    /* ── Sidebar ── */
+    .sidebar { display: flex; flex-direction: column; gap: 24px; position: sticky; top: 24px; }
+    .sidebar-card { background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 22px; }
+    .sidebar-card h3 { font-size: 17px; margin-bottom: 12px; color: var(--ink); }
+    .sidebar-card ul { list-style: none; padding: 0; }
+    .sidebar-card li { padding: 6px 0; border-bottom: 1px solid var(--sand); font-size: 15px; }
+    .sidebar-card li:last-child { border-bottom: none; }
+    .sidebar-card a { font-size: 15px; text-decoration: none; color: var(--howie); display: block; padding: 6px 0; border-bottom: 1px solid var(--sand); line-height: 1.4; }
+    .sidebar-card a:last-child { border-bottom: none; }
+    .sidebar-card a:hover { text-decoration: underline; }
+
+    .sidebar-ask { background: #FFF6E0; border: 2px solid var(--howie-btn); border-radius: 16px; padding: 22px; text-align: center; }
+    .sidebar-ask p { font-size: 15px; color: var(--ink-2); margin-bottom: 14px; line-height: 1.5; }
+    .btn-ask { display: inline-block; background: var(--howie-btn); color: #fff; font-family: inherit; font-weight: 700; font-size: 15px; padding: 10px 20px; border-radius: 999px; text-decoration: none; transition: background 0.15s; }
+    .btn-ask:hover { background: var(--howie-btn-dk); color: #fff; }
+
+    /* ── Footer ── */
+    footer { background: var(--cream-2); border-top: 1px solid var(--border); margin-top: 64px; }
+    .about-footer { padding: 32px 0 0; text-align: center; }
+    .about-footer h3 { font-size: 17px; font-family: "Fraunces", serif; color: var(--ink-2); font-weight: 600; margin-bottom: 10px; }
+    .page-footer { padding: 28px 0; text-align: center; font-size: 16px; color: var(--ink-2); }
+    .page-footer a { color: var(--howie); text-decoration: none; }
+    .page-footer a:hover { text-decoration: underline; }
+
+    /* ── Text size ── */
+    html.text-large body { font-size: 22px; }
+    html.text-large .page-hero h1 { font-size: 52px; }
+    html.text-xl body { font-size: 25px; }
+    html.text-xl .page-hero h1 { font-size: 58px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 860px) {
+      .content-cols { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .aav-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .page-hero h1 { font-size: 32px; }
+      .page-wrap { padding: 0 16px; }
+      .topbar-inner { flex-direction: column; align-items: flex-start; }
+      .data-table, .split-table { font-size: 14px; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="text-size" aria-label="Text size controls">
+      <span>Text size:</span>
+      <button type="button" aria-label="Normal text">A</button>
+      <button type="button" aria-label="Larger text">A+</button>
+      <button type="button" aria-label="Largest text">A++</button>
+    </div>
+    <a href="mailto:info@cincyseniors.org" style="font-weight:700;color:var(--ink);text-decoration:none;">✉ info@cincyseniors.org</a>
+  </div>
+</div>
+
+<!-- Header / nav -->
+<div class="page-wrap">
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>
+        <span class="brand-name">CincySeniors.org</span>
+        <span class="brand-tag">A Cincy AI Catalyst (CAIC) guide to using AI</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Open navigation">&#9776;</button>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li class="dropdown">
+          <a href="/learn/" aria-haspopup="true">Learn</a>
+          <ul class="dropdown-menu" role="menu">
+            <li><a href="/learn/" role="menuitem">📖 Learn About AI</a></li>
+            <li><a href="/health/" role="menuitem">❤️ Health</a></li>
+            <li><a href="/wealth/" role="menuitem">💰 Wealth</a></li>
+            <li><a href="/self/" role="menuitem">✍️ Self</a></li>
+            <li><a href="/ai-quiz.html" role="menuitem">🧠 AI Quiz</a></li>
+            <li><a href="/engAging_Seniors/" role="menuitem">📱 EngAging Seniors</a></li>
+            <li><a href="/learn/Leverage_50/" role="menuitem">🚀 Leverage AI 50+</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="/cindy/" aria-haspopup="true">Ask CindyAI or Howie</a>
+          <ul class="dropdown-menu" role="menu">
+            <li><a href="/cindy/" role="menuitem">💬 Chat with CindyAI</a></li>
+            <li><a href="/cindy/about/" role="menuitem">ℹ️ About Cindy (AI)</a></li>
+            <li><a href="/ask_howie/" role="menuitem">👤 Ask Howie (Human)</a></li>
+            <li><a href="/resources/" role="menuitem">📚 Resources</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="/news/" aria-haspopup="true">News/Tips</a>
+          <ul class="dropdown-menu" role="menu">
+            <li><a href="/news/" role="menuitem">📰 News</a></li>
+            <li><a href="/helpful-tips/" role="menuitem">💡 Helpful Tips</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="/signups/" aria-haspopup="true">Get Involved</a>
+          <ul class="dropdown-menu" role="menu">
+            <li><a href="/signups/newsletter.html" role="menuitem">📰 Newsletter</a></li>
+            <li><a href="/signups/volunteer.html" role="menuitem">🤝 Volunteer</a></li>
+            <li><a href="/signups/townhall.html" role="menuitem">🏛️ Town Hall Signup</a></li>
+            <li><a href="/signups/smallgroup.html" role="menuitem">👥 Small Group Signup</a></li>
+          </ul>
+        </li>
+        <li><a href="/team/">Our Team</a></li>
+      </ul>
+    </nav>
+  </header>
+</div>
+
+<main id="main-content">
+<div class="page-wrap">
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">›</span>
+    <a href="/learn/">Learn</a><span aria-hidden="true">›</span>
+    Personal AI
+  </nav>
+
+  <!-- Hero -->
+  <div class="page-hero">
+    <span class="eyebrow">Learn About AI</span>
+    <h1>Personal AI — A Helping Hand in Your Digital Life</h1>
+    <p class="subtitle">What personal AI assistants can do for you, what to watch out for, and how to get started at your own pace.</p>
+  </div>
+
+  <!-- Two-column layout -->
+  <div class="content-cols">
+
+    <div>
+
+      <!-- What is Personal AI -->
+      <div class="guide-section" id="what-is">
+        <h2>What is Personal AI?</h2>
+        <p>Imagine having a digital assistant that gets to know your interests, remembers your preferences, helps you stay organized, and can even take care of some everyday tasks for you.</p>
+        <p>A new generation of artificial intelligence, often called <strong>Personal AI</strong> or <strong>AI agents</strong>, is making this possible.</p>
+        <p>While traditional AI assistants primarily answer questions and offer suggestions, these newer assistants can also perform tasks on your behalf. Some can continue working even when you close the app.</p>
+        <p style="margin-bottom:10px;">Think of the difference this way:</p>
+        <ul class="compare-list">
+          <li class="assist">
+            <span class="compare-label">🤖 AI Assistant:</span>
+            <span>"Here are three restaurants you might enjoy."</span>
+          </li>
+          <li class="agent">
+            <span class="compare-label">⚡ AI Agent:</span>
+            <span>"I've researched three restaurants, checked their availability, and can make a reservation if you approve."</span>
+          </li>
+        </ul>
+        <p>You are still in charge. The AI is there to help.</p>
+      </div>
+
+      <!-- How could it help -->
+      <div class="guide-section" id="how-helps">
+        <h2>How could Personal AI help me?</h2>
+        <p>Personal AI may be especially useful for older adults who want to maintain their independence while simplifying their digital lives.</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Health, Wealth &amp; Self</th><th>Examples of everyday assistance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>❤️ Health</td><td>Organize appointments, set reminders and prepare questions for your doctor.</td></tr>
+            <tr><td>💰 Wealth</td><td>Compare prices, research insurance options and help identify changes in household expenses.</td></tr>
+            <tr><td>✍️ Self</td><td>Plan family gatherings, organize photographs, research hobbies and preserve family stories.</td></tr>
+            <tr><td>🏡 Everyday Living</td><td>Prepare shopping lists, research travel, organize calendars and help navigate complicated websites.</td></tr>
+          </tbody>
+        </table>
+        <p>Many of these assistants allow you to simply speak rather than type. This may be particularly helpful if you have difficulty using keyboards, small screens or complicated menus.</p>
+      </div>
+
+      <!-- Benefits and concerns -->
+      <div class="guide-section" id="benefits">
+        <h2>The benefits and concerns</h2>
+        <table class="split-table">
+          <thead>
+            <tr><th>✅ Potential benefits</th><th>⚠️ Things to watch out for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Greater independence</td><td>Loss of personal privacy</td></tr>
+            <tr><td>Less frustration with technology</td><td>Incorrect information or actions</td></tr>
+            <tr><td>Easier access through voice</td><td>Unintended purchases or commitments</td></tr>
+            <tr><td>Help with everyday organization</td><td>Giving AI too much access to accounts</td></tr>
+            <tr><td>Assistance with time-consuming tasks</td><td>Scams and security vulnerabilities</td></tr>
+            <tr><td>Personalized, ongoing assistance</td><td>Becoming overly dependent on AI</td></tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          <p>Remember, even when an AI sounds friendly and understands your preferences, <strong>it is not a person, and it can make mistakes.</strong></p>
+        </div>
+      </div>
+
+      <!-- Meet the assistants -->
+      <div class="guide-section" id="assistants">
+        <h2>Meet some of the Personal AI assistants</h2>
+        <p>Several technology companies introduced personal AI agents in 2026. Here are some you may hear about.</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Personal AI</th><th>What it's designed to do</th><th>Where to find it</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Muse — Meta</td>
+              <td>Everyday assistance, shopping, travel, voice conversations and personal tasks.</td>
+              <td><a href="https://muse.ai" target="_blank" rel="noopener">muse.ai</a></td>
+            </tr>
+            <tr>
+              <td>Dots — OpenAI</td>
+              <td>Ongoing personal assistance, research, reminders, organization and tasks within ChatGPT.</td>
+              <td><a href="https://chatgpt.com/dots" target="_blank" rel="noopener">chatgpt.com/dots</a></td>
+            </tr>
+            <tr>
+              <td>Claude Duet — Anthropic</td>
+              <td>Organizing information, managing communications and helping with personal and professional projects.</td>
+              <td><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></td>
+            </tr>
+            <tr>
+              <td>Grok Bot — xAI</td>
+              <td>Research, recurring tasks and managing more complex digital activities.</td>
+              <td><a href="https://grok.com/bot/download" target="_blank" rel="noopener">grok.com</a></td>
+            </tr>
+            <tr>
+              <td>Gemini Spark — Google</td>
+              <td>Proactive assistance with everyday activities and connected Google services.</td>
+              <td><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Some offer free access, while others require a paid subscription. Availability and features continue to change. Always download apps from the official provider or your device's official app store.</p>
+        <div class="callout">
+          <p><strong>You don't need all of these tools.</strong> Start with one that feels comfortable and meets a need in your life.</p>
+        </div>
+      </div>
+
+      <!-- Five questions -->
+      <div class="guide-section" id="questions">
+        <h2>Five questions to ask before getting started</h2>
+        <ol class="questions-list">
+          <li><span><strong>What do I actually want help with?</strong> Start with a simple, everyday task.</span></li>
+          <li><span><strong>What information can my AI access?</strong> Does it need access to my email, calendar, contacts or personal files?</span></li>
+          <li><span><strong>What am I allowing it to do?</strong> Can it send messages, make purchases or change appointments?</span></li>
+          <li><span><strong>Will it ask me first?</strong> Require your approval before important actions.</span></li>
+          <li><span><strong>Can I change my mind?</strong> Learn how to disconnect accounts, remove permissions and manage what the AI remembers.</span></li>
+        </ol>
+      </div>
+
+      <!-- ASK → ACT → VERIFY -->
+      <div class="guide-section" id="aav">
+        <h2>Stay in control: ASK → ACT → VERIFY</h2>
+        <div class="aav-grid">
+          <div class="aav-card ask">
+            <div class="aav-word">ASK</div>
+            <p>Have AI research, explain or prepare something for you.</p>
+          </div>
+          <div class="aav-card act">
+            <div class="aav-word">ACT</div>
+            <p>Decide what you are comfortable allowing the AI to do.</p>
+          </div>
+          <div class="aav-card vrfy">
+            <div class="aav-word">VERIFY</div>
+            <p>Check important information and actions yourself.</p>
+          </div>
+        </div>
+        <div class="alert-block">
+          <p>Avoid giving personal AI agents unrestricted access to your bank accounts, retirement savings, medical records or private messages. <strong>Never type passwords, Social Security numbers or Medicare numbers into an AI conversation.</strong></p>
+        </div>
+      </div>
+
+      <!-- Our perspective -->
+      <div class="guide-section" id="perspective">
+        <h2>Our perspective at CincySeniors.org</h2>
+        <p>Personal AI is an exciting development that could help older adults remain independent, confident and engaged. Early research into AI voice assistants suggests that their greatest benefits may come from helping people accomplish everyday tasks and maintain independence, rather than replacing human companionship.</p>
+        <p>However, these newer AI agents are still developing, and their reliability, privacy protections and safety controls are not perfect. We recommend starting slowly, experimenting with low-risk activities and remaining directly involved in important decisions.</p>
+        <p>For many older adults, a traditional AI assistant such as ChatGPT, Meta AI or Cindy AI may already provide all the help they need. There is no rush to move to a more autonomous assistant.</p>
+        <div class="callout">
+          <p><strong>Let AI help you live your life — not take control of it.</strong></p>
+        </div>
+      </div>
+
+      <!-- Learn more -->
+      <div class="guide-section" id="learn-more">
+        <h2>Learn more</h2>
+        <ul class="learn-list">
+          <li>
+            <a href="https://apnews.com/article/e15c4c51eff9e66a51dfee29fda91577" target="_blank" rel="noopener">Associated Press — Getting started with personal AI agents</a>
+            <span class="learn-desc">An independent introduction to the different assistants and their uses.</span>
+          </li>
+          <li>
+            <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-015/" target="_blank" rel="noopener">Using Personal AI Agents Safely and Securely</a>
+            <span class="learn-desc">Consumer safety guidance from Singapore's government cybersecurity agencies.</span>
+          </li>
+          <li>
+            <a href="https://consumer.ftc.gov/identity-theft-and-online-security" target="_blank" rel="noopener">Federal Trade Commission — Online Privacy and Security</a>
+            <span class="learn-desc">Practical advice for protecting your personal information.</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="page-closing">Last updated: December 2026 &nbsp;·&nbsp; <strong>CincySeniors.org — AI, explained by neighbors — at your own pace.</strong></p>
+
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Quick reference">
+
+      <div class="sidebar-card">
+        <h3>📋 On This Page</h3>
+        <a href="#what-is">What is Personal AI?</a>
+        <a href="#how-helps">How could it help me?</a>
+        <a href="#benefits">Benefits &amp; concerns</a>
+        <a href="#assistants">Meet the assistants</a>
+        <a href="#questions">5 questions to ask</a>
+        <a href="#aav">ASK → ACT → VERIFY</a>
+        <a href="#perspective">Our perspective</a>
+        <a href="#learn-more">Learn more</a>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>⭐ Key Reminders</h3>
+        <ul>
+          <li>✅ You are always in charge</li>
+          <li>🚫 Never share passwords or SSNs</li>
+          <li>🚫 No bank or Medicare access</li>
+          <li>🐢 Start slow — one task at a time</li>
+          <li>🔍 Verify important actions yourself</li>
+          <li>📱 Download from official app stores only</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>💬 Try AI Now</h3>
+        <a href="/cindy/">Chat with CindyAI</a>
+        <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT (OpenAI)</a>
+        <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini (Google)</a>
+        <a href="https://claude.ai" target="_blank" rel="noopener">Claude (Anthropic)</a>
+      </div>
+
+      <div class="sidebar-ask">
+        <h3>Have a question?</h3>
+        <p>Ask Howie — a real person who answers every question personally.</p>
+        <a class="btn-ask" href="/ask_howie/#ask-howie">✉️ Ask Howie</a>
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="page-wrap">
+    <div class="about-footer">
+      <h3><a href="/" style="color:var(--ink-2);text-decoration:none;">About CincySeniors.org</a></h3>
+    </div>
+    <div class="page-footer">
+      <a href="/">CincySeniors.org</a> &nbsp;·&nbsp;
+      <a href="/ask_howie/">Ask Howie</a> &nbsp;·&nbsp;
+      <a href="/cindy/">Ask Cindy AI</a> &nbsp;·&nbsp;
+      <a href="mailto:info@cincyseniors.org">info@cincyseniors.org</a> &nbsp;·&nbsp;
+      <a href="/privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var html = document.documentElement;
+    var btns = document.querySelectorAll('.text-size button');
+    var classes = ['', 'text-large', 'text-xl'];
+    var labels = ['Normal', 'Large', 'Largest'];
+    function applySize(idx) {
+      html.classList.remove('text-large', 'text-xl');
+      if (classes[idx]) html.classList.add(classes[idx]);
+      btns.forEach(function (btn, i) {
+        btn.classList.toggle('active', i === idx);
+        btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      });
+      try { localStorage.setItem('csTextSize', idx); } catch (e) {}
+    }
+    btns.forEach(function (btn, i) {
+      btn.setAttribute('aria-pressed', 'false');
+      btn.title = labels[i] + ' text';
+      btn.addEventListener('click', function () { applySize(i); });
+    });
+    var saved = 0;
+    try { saved = parseInt(localStorage.getItem('csTextSize') || '0', 10); } catch (e) {}
+    applySize(isNaN(saved) ? 0 : Math.min(saved, 2));
+  })();
+
+  (function () {
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.dropdown')) {
+        document.querySelectorAll('.dropdown.js-open').forEach(function (d) { d.classList.remove('js-open'); });
+      }
+    });
+    document.querySelectorAll('.primary-nav .dropdown > a').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var dropdown = this.parentElement;
+        var isOpen = dropdown.classList.contains('js-open');
+        document.querySelectorAll('.dropdown.js-open').forEach(function (d) { if (d !== dropdown) d.classList.remove('js-open'); });
+        if (!isOpen) { e.preventDefault(); dropdown.classList.add('js-open'); }
+        else { dropdown.classList.remove('js-open'); }
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
